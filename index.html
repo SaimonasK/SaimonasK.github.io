@@ -46,6 +46,7 @@
       <ul>
         <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i><span>Pagrindinis</span></a></li>
         <li><a href="#about"><i class="bi bi-person navicon"></i><span>Apie</span></a></li>
+        <li><a href="#competency-progress"><i class="bi bi-graph-up navicon"></i><span>Kompetencijų pažanga</span></a></li>
         <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i><span>Patirtis</span></a></li>
         <li><a href="#portfolio"><i class="bi bi-images navicon"></i><span>Portfolis</span></a></li>
         <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i><span>Paslaugos</span></a></li>
@@ -187,6 +188,118 @@
       </div>
 
     </section><!-- /Skills Section -->
+
+    <!-- Competency Progress Section -->
+    <section id="competency-progress" class="competency-progress section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Kompetencijų pažanga</h2>
+        <p>Stebėkite įgūdžių progresą, XP lygį ir asmeninių kompetencijų pažangą.</p>
+      </div>
+
+      <div class="container skill-kanban-section" data-aos="fade-up" data-aos-delay="50">
+        <div class="skill-kanban-heading">
+          <h3>Įgūdžių progreso lenta</h3>
+          <p>Dirbtinio intelekto sistemų sričiai aktualūs įgūdžiai ir jų patirties taškai.</p>
+        </div>
+        <div class="skill-level-achievement-row">
+          <div class="skill-level-avatar" aria-live="polite" aria-atomic="true">
+            <img
+              id="skill-level-avatar-image"
+              src="assets/img/1.svg"
+              alt="Personažas: 1 lygis, Pradedantysis"
+            >
+            <div class="skill-level-avatar-text">
+              <span>Pažangos personažas</span>
+              <strong id="skill-level-avatar-label">1 lygis · Pradedantysis</strong>
+            </div>
+          </div>
+          <section class="skill-achievements" aria-label="Pasiekimai" aria-live="polite" aria-atomic="false">
+            <h4>Pasiekimai</h4>
+            <div id="skill-achievements-list" class="skill-achievements-grid"></div>
+          </section>
+        </div>
+        <div id="skill-kanban-board" class="row g-3" aria-label="Įgūdžių progreso lenta"></div>
+        <section class="skill-kanban-stats" aria-label="Įgūdžių pažangos statistika" aria-live="polite" aria-atomic="true">
+          <h4>Pažangos statistika</h4>
+          <div class="skill-kanban-stats-grid">
+            <div class="skill-kanban-stat">
+              <span>Viso įgūdžių</span>
+              <strong id="skill-total-count"></strong>
+            </div>
+            <div class="skill-kanban-stat">
+              <span>Atliktų įgūdžių</span>
+              <strong id="skill-completed-count"></strong>
+            </div>
+            <div class="skill-kanban-stat">
+              <span>Atliktų įgūdžių procentas</span>
+              <strong id="skill-completed-percent"></strong>
+            </div>
+          </div>
+        </section>
+        <div class="skill-kanban-summary" aria-live="polite">
+          <p id="skill-kanban-total" class="mb-0"></p>
+          <p class="mb-0">Lygis: <strong id="skill-kanban-level"></strong></p>
+          <p class="mb-0">Rangas: <strong id="skill-kanban-rank"></strong></p>
+        </div>
+        <div class="skill-xp-progress">
+          <div class="skill-xp-progress-info">
+            <span id="skill-xp-progress-label"></span>
+            <strong id="skill-xp-progress-percent"></strong>
+          </div>
+          <p id="skill-xp-progress-range" class="skill-xp-progress-range"></p>
+          <div
+            id="skill-xp-progress-track"
+            class="skill-xp-progress-track"
+            role="progressbar"
+            aria-label="Patirties taškų progresas iki kito lygio"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="skill-xp-progress-bar" class="skill-xp-progress-bar"></div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table skill-rank-table">
+            <thead>
+              <tr>
+                <th scope="col">Lygis</th>
+                <th scope="col">Patirties taškai (XP)</th>
+                <th scope="col">Rangas</th>
+              </tr>
+            </thead>
+            <tbody id="skill-rank-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="competency-entry-heading">
+          <h3>Mano kompetencijos</h3>
+          <p>Pridėkite kompetenciją ir atnaujinkite jos pažangos procentą.</p>
+        </div>
+        <div class="row gy-4">
+          <div class="col-lg-4">
+            <form id="competency-form" class="competency-form">
+              <label class="form-label" for="competency-name">Kompetencijos pavadinimas</label>
+              <input id="competency-name" class="form-control" type="text" maxlength="60" placeholder="Pvz., JavaScript" required>
+
+              <label class="form-label mt-3" for="competency-progress-input">Pažanga</label>
+              <div class="d-flex align-items-center gap-3">
+                <input id="competency-progress-input" class="form-range" type="range" min="0" max="100" step="1" value="0">
+                <output id="competency-progress-value" for="competency-progress-input">0%</output>
+              </div>
+
+              <button class="competency-add-button mt-3" type="submit">Pridėti kompetenciją</button>
+              <p id="competency-status" class="competency-status mb-0 mt-3" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+          <div class="col-lg-8">
+            <div id="competency-list" class="row gy-3" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Competency Progress Section -->
 
     <!-- Resume Section -->
     <section id="resume" class="resume section">
